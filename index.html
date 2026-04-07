@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>MosamMitra</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+<video autoplay muted loop id="bg-video">
+<source src="weather.mp4" type="video/mp4">
+</video>
+<header>
+
+<h1>🌦 MosamMitra</h1>
+
+<button id="darkToggle">🌙</button>
+
+</header>
+
+<div class="tabs">
+
+<button class="tab-btn active" onclick="openTab('dashboard')">Dashboard</button>
+
+<button class="tab-btn" onclick="openTab('compare')">Compare Cities</button>
+
+<button class="tab-btn" onclick="openTab('yatra')">Yatra</button>
+
+</div>
+
+<div id="dashboard" class="tab-content active">
+
+<div class="search-box">
+
+<input type="text" id="cityInput" placeholder="Enter city">
+
+<input type="text" id="nicknameInput" placeholder="Nickname">
+
+<button onclick="addCity()">Add</button>
+
+<button onclick="detectLocation()">📍</button>
+
+</div>
+
+<div id="weatherContainer" class="weather-container"></div>
+
+</div>
+
+<div id="compare" class="tab-content">
+
+<div class="compare-card">
+
+<h2>📊 Compare Cities Weather</h2>
+
+<div class="compare-controls">
+
+<select id="city1"></select>
+
+<select id="city2"></select>
+
+<button onclick="compareCities()">Compare</button>
+
+</div>
+
+<div id="comparisonResult"></div>
+
+<canvas id="compareChart"></canvas>
+
+</div>
+
+</div>
+
+<div id="yatra" class="tab-content">
+
+<div class="yatra-card">
+
+<h2>🧭 Smart Yatra Travel Suggestion</h2>
+
+<div class="search-box">
+
+<input type="text" id="yatraCityInput" placeholder="Enter city for travel suggestions">
+
+<button onclick="getTravelSuggestions()">Get Suggestions</button>
+
+</div>
+
+<div id="travelSuggestions"></div>
+
+</div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
